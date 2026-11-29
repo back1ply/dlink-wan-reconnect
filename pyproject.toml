@@ -1,0 +1,30 @@
+[build-system]
+requires = ["uv_build>=0.8,<0.12"]
+build-backend = "uv_build"
+
+[project]
+name = "dlink-wan-reconnect"
+version = "0.1.0"
+description = "Clear a stuck WE/TE Data quota redirect on a D-Link DSL-X1852E router by making it redial"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["d-link", "dsl-x1852e", "router", "te-data", "we-egypt", "pppoe"]
+
+[project.scripts]
+dlink-wan-reconnect = "dlink_wan_reconnect.cli:main"
+
+[project.urls]
+Repository = "https://github.com/back1ply/dlink-wan-reconnect"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.uv]
+exclude-newer = "7 days"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["recon"]
